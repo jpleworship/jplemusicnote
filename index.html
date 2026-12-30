@@ -11,12 +11,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="제이플음악노트">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon180.png">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div id="intro" aria-hidden="true"><div class="iw"></div><img src="logo.png" alt=""><b>제이플음악노트</b></div>
-<header><button id="home" class="ico" aria-label="곡 목록으로" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><img src="logo.png" alt="J'PLE"><strong id="ttl">제이플음악노트</strong><button id="inst" hidden>홈 화면에 추가</button></header>
+<div id="intro" aria-hidden="true"><svg viewBox="0 0 1400 120" preserveAspectRatio="xMidYMid slice"><path d="M0 60H180L200 68L226 46L252 82L278 22L304 80L330 30L356 114L382 20L408 116L434 32L460 104L486 42L512 94L538 10L564 86L590 20L616 76L642 32L668 70L694 40L720 68L760 60H1400" pathLength="1"/></svg><div class="iw"><img src="logo.png" alt=""><img src="mn.webp" alt=""></div></div>
+<header><button id="home" class="ico" aria-label="곡 목록으로" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><img src="logo.png" alt="J'PLE"><img class="mnl" src="mn-s.webp" alt=""><strong id="ttl">제이플음악노트</strong><button id="inst" hidden>홈 화면에 추가</button></header>
 
 <main id="lib">
   <h1>곡을 넣으면<br>파트를 나누고 악보로 만들어요</h1>
@@ -32,7 +32,7 @@
   <div class="bar"><button id="pp" class="pri">재생</button><button id="bk" aria-label="10초 뒤로">−10초</button><button id="fw" aria-label="10초 앞으로">+10초</button><span id="time">0:00 / 0:00</span><button id="la" aria-pressed="false">반복 시작</button><button id="lb" aria-pressed="false">반복 끝</button></div>
   <div class="tabs" role="tablist"><button id="t1" role="tab">듣기</button><button id="t2" role="tab">악보</button><span></span><button id="zip">나눈 파일 저장</button></div>
   <div id="mixv"><div id="pre" class="pre"></div><div id="rows"></div></div>
-  <div id="score" hidden><div class="mk"><h2>이 곡을 악보로 만들까요?</h2><p>코드, 보컬 멜로디, 기타 TAB, 피아노, 베이스를 받아 적어요. 초안이라 틀린 곳은 눌러서 고칠 수 있어요.</p><button id="mk" class="pri">악보 만들기</button></div><div class="sv" hidden><div class="stools"></div><div class="paper"><div class="shead"><b></b><span></span></div><div class="sheet"></div><small>제이플음악노트로 받아 적은 초안이에요.</small></div><p class="note">코드나 음표를 누르면 고치고, 빈 곳을 누르면 그 마디부터 들어요.</p></div></div>
+  <div id="score" hidden><div class="mnl"><h2>이 곡을 악보로 만들까요?</h2><p>코드, 보컬 멜로디, 기타 TAB, 피아노, 베이스를 받아 적어요. 초안이라 틀린 곳은 눌러서 고칠 수 있어요.</p><button id="mk" class="pri">악보 만들기</button></div><div class="sv" hidden><div class="stools"></div><div class="paper"><div class="shead"><b></b><span></span></div><div class="sheet"></div><small>제이플음악노트로 받아 적은 초안이에요.</small></div><p class="note">코드나 음표를 누르면 고치고, 빈 곳을 누르면 그 마디부터 들어요.</p></div></div>
 </main>
 
 <dialog id="dlg"><h2></h2><p></p><input type="text" autocapitalize="off" autocomplete="off" hidden><div class="acts"></div></dialog>

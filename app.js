@@ -1,5 +1,5 @@
 'use strict';
-const VER='0.2',$=i=>document.getElementById(i),fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const VER='0.3',$=i=>document.getElementById(i),fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 /* 파일 이름으로 파트 알아보기: [찾을 말, 이름, 색, 순서] */
 const KINDS=[[/남자|(^|[^e])male/i,'남자 보컬','#6fd3e8',2],[/여자|female/i,'여자 보컬','#ff9ed0',3],[/화음|코러스|back|harm|chorus/i,'화음 보컬','#ffc36b',1],[/메인|lead/i,'메인 보컬','#ff8f7a',0],[/other_inst|instrumental|MR/,'반주','#a9a3b3',9],[/보컬|vocal/i,'보컬','#ff8f7a',0],[/드럼|drum/i,'드럼','#f2788f',4],[/베이스|bass/i,'베이스','#6fb7ff',5],[/기타|guitar/i,'기타','#7fd6a4',6],[/피아노|piano|건반/i,'피아노','#b9acff',7],[/신스|그 ?외|other|synth/i,'신스·그 외','#a9a3b3',8]];
 const kind=n=>{const k=KINDS.find(k=>k[0].test(n));return k?{name:k[1],color:k[2],o:k[3]}:{name:n.replace(/\.[^.]+$/,'').slice(0,24),color:'#d3ccdf',o:10}};
@@ -86,6 +86,6 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});
 $('inst').onclick=async()=>{if(bip){bip.prompt();await bip.userChoice;bip=null}else ask('홈 화면에 추가하기',ios?'1. 사파리에서 공유 버튼(네모에 위쪽 화살표)을 눌러요.\n2. [홈 화면에 추가]를 눌러요.\n3. 오른쪽 위 [추가]를 누르면 끝이에요.\n\n카카오톡에서 열었다면 먼저 사파리로 열어 주세요.':'크롬이나 엣지의 메뉴(점 3개)에서 [홈 화면에 추가] 또는 [앱 설치]를 눌러 주세요.\n\n카카오톡에서 열었다면 먼저 크롬으로 열어 주세요.',[['확인',1,1]])};
 
 /* 인트로 약 1.6초, 누르면 건너뜀 */
-{const c=['#ff8f7a','#ffc36b','#6fd3e8','#ff9ed0','#6fb7ff','#7fd6a4','#b9acff'],h=[30,54,82,108,96,62,86,104,70,44,76,50,28];document.querySelector('.iw').innerHTML=h.map((x,i)=>`<i style="--h:${x}px;--c:${c[i%7]};--d:${(Math.abs(i-6)*.025).toFixed(3)}s"></i>`).join('');const I=$('intro'),x=()=>I.remove();let again;try{again=sessionStorage.coi&&!sessionStorage.seen;if(again)sessionStorage.seen=1}catch(e){}if(again)x();I.onclick=x;setTimeout(x,1700)}
+{const I=$('intro'),x=()=>I.remove();let again;try{again=sessionStorage.coi&&!sessionStorage.seen;if(again)sessionStorage.seen=1}catch(e){}if(again)x();I.onclick=x;setTimeout(x,1950)}
 $('ver').textContent='버전 '+VER;if(location.hash)history.replaceState(0,'','./');instUI();list().catch(()=>say('이 브라우저에서는 곡을 저장할 수 없어요. 비공개 창이라면 일반 창에서 열어 주세요.'));
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{if(!crossOriginIsolated&&!sessionStorage.coi&&!song&&!busy){sessionStorage.coi=1;const go=()=>location.reload();navigator.serviceWorker.controller?go():navigator.serviceWorker.addEventListener('controllerchange',go,{once:true})}}).catch(()=>{});
