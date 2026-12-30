@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>제이플음악노트</title>
+<meta name="description" content="파트별로 나눈 곡을 켜고 끄며 연습하는 앱">
+<meta name="theme-color" content="#141218">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="제이플음악노트">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div class="iw"></div><img src="logo.png" alt=""><b>제이플음악노트</b></div>
+<header><button id="home" class="ico" aria-label="곡 목록으로" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><img src="logo.png" alt="J'PLE"><strong id="ttl">제이플음악노트</strong><button id="inst" hidden>홈 화면에 추가</button></header>
+
+<main id="lib">
+  <h1>파트별로 듣고<br>내 파트만 빼고 연습해요</h1>
+  <div class="acts"><label class="btn pri" tabindex="0">나눈 곡 넣기<input id="file" type="file" multiple accept=".zip,.mp3,.wav,.m4a,.flac,.ogg,audio/*,application/zip"></label><button id="demo">예시 곡 들어 보기</button></div>
+  <p class="note">파트별로 나눈 ZIP이나 음원 여러 개를 넣어 주세요. 곡은 이 기기에만 저장돼요.</p>
+  <div id="msg" role="status"></div>
+  <div id="songs"></div>
+  <footer>경기북부 지역을 섬기며 예배를 세우는 제이플워십 · 제작 주찬양<br><span id="ver"></span></footer>
+</main>
+
+<main id="play" hidden>
+  <div class="bar"><button id="pp" class="pri">재생</button><button id="bk" aria-label="10초 뒤로">−10초</button><button id="fw" aria-label="10초 앞으로">+10초</button><span id="time">0:00 / 0:00</span><button id="la" aria-pressed="false">반복 시작</button><button id="lb" aria-pressed="false">반복 끝</button></div>
+  <div id="pre" class="pre"></div>
+  <div id="rows"></div>
+</main>
+
+<dialog id="dlg"><h2></h2><p></p><div class="acts"></div></dialog>
+<script src="lib/fflate.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
