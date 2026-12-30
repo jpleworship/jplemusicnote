@@ -1,0 +1,2 @@
+드럼 채보 AI (lib/ai/drum.onnx): 제이플음악노트에서 직접 학습.
+학습 자료: BabySlakh (Slakh2100의 일부, Ethan Manilow, Gordon Wichern, Prem Seetharaman, Jonathan Le Roux), CC BY 4.0, https://zenodo.org/records/4603870

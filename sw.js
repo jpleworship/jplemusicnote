@@ -1,8 +1,14 @@
-/* 제이플음악노트 오프라인 — 앱 파일만 저장, 곡은 다루지 않음 */
-const V='jplemusicnote-0.4.0',F=['./','app.css','app.js','js/dsp.js','js/music.js','js/score.js','js/worker.js','lib/vexflow.js','lib/lame.js','lib/stretch.js','js/slow.js','lib/ort.webgpu.min.js','lib/ort-wasm-simd-threaded.asyncify.mjs','lib/fflate.js','fonts/PretendardVariable.woff2','logo.png','mn.webp','mn-s.webp','icon180.png','icon-mask.png','icon.png','icon512.png','manifest.webmanifest','demo.zip'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
+/* 제이플음악노트 오프라인·자동 업데이트 — 앱 파일만 저장, 곡은 다루지 않음 */
+const V='jplemusicnote-0.5.0',F={"./":"ad181212ac","app.css":"2ab3a6ac36","app.js":"6a7d44a0be","js/dsp.js":"0d4671108c","js/intro.js":"ec49661870","js/music.js":"960c2a6636","js/score.js":"8c23a44d9a","js/slow.js":"e7fa70998c","js/worker.js":"eadd9982e3","lib/vexflow.js":"c2153d3717","lib/lame.js":"32a1c0333c","lib/stretch.js":"8c5eec463e","lib/ort.webgpu.min.js":"bdd0f8b843","lib/ort-wasm-simd-threaded.asyncify.mjs":"db6947e4fb","lib/fflate.js":"76172427ac","fonts/PretendardVariable.woff2":"2c1029bc9d","logo.png":"584e000a26","mn.webp":"b9b3bf5478","mn-s.webp":"4e81b9bd1a","icon180.png":"07b515db15","icon-mask.png":"09a3b9d200","icon.png":"61d60f6ce7","icon512.png":"e57a1c30f0","manifest.webmanifest":"7cfe483dbe","demo.zip":"5e2513b49a","logo/brush.webp":"1424af10b4","logo/chalk.webp":"b060231eff","logo/crayon.webp":"719adb395d","logo/gothic.webp":"dc2fc456f4","logo/metal.webp":"b080829e5d","logo/paint.webp":"85e64d561e","logo/spray.webp":"051fdf18bb","logo/tape.webp":"45e08054b3"},BIG={"lib/ort-wasm-simd-threaded.asyncify.wasm":"715c4e9bad"};
+const U=f=>new URL(f,self.registration.scope).href;
+/* 지문이 같은 파일은 예전 저장분을 그대로 옮기고, 바뀐 파일만 새로 받음 */
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(V),old=[];for(const k of await caches.keys())if(k.startsWith('jplemusicnote-')&&k!==V){const o=await caches.open(k),m=await o.match(U('_map'));old.push([o,m?await m.json():{}])}
+ const have=async(f,h)=>{for(const[o,m]of old)if(m[f]===h){const r=await o.match(U(f));if(r)return r}};
+ await Promise.all(Object.entries(F).map(async([f,h])=>{let r=await have(f,h);if(!r){r=await fetch(new Request(U(f),{cache:'reload'}));if(!r.ok)throw Error(f)}await c.put(U(f),r)}));
+ for(const f in BIG){const r=await have(f,BIG[f]);if(r)await c.put(U(f),r)}
+ await c.put(U('_map'),new Response(JSON.stringify({...F,...BIG})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('jplemusicnote-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||!u.href.startsWith(self.registration.scope))return;
  // 큰 계산 파일은 처음 쓸 때 저장, 여러 코어를 쓰려면 아래 두 머리글이 필요
  const big=/\.wasm$/.test(u.pathname),iso=r=>{if(!r||r.status===0||r.status===206)return r;const h=new Headers(r.headers);h.set('Cross-Origin-Opener-Policy','same-origin');h.set('Cross-Origin-Embedder-Policy','require-corp');h.set('Cross-Origin-Resource-Policy','same-origin');return new Response(r.body,{status:r.status,statusText:r.statusText,headers:h})};
- e.respondWith(caches.open(V).then(async c=>{let r=await c.match(e.request.mode==='navigate'?'./':e.request,{ignoreSearch:true});if(!r){r=await fetch(e.request);if(big&&r.ok)await c.put(e.request,r.clone())}return iso(r)}))});
+ e.respondWith(caches.open(V).then(async c=>{let r=await c.match(e.request.mode==='navigate'?U('./'):e.request,{ignoreSearch:true});if(!r){r=await fetch(e.request);if(big&&r.ok)await c.put(e.request,r.clone())}return iso(r)}))});

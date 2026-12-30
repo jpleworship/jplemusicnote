@@ -8,3 +8,5 @@
 - 예시 곡과 글꼴의 출처는 `licenses` 폴더에 있어요.
 
 느리게 재생은 Signalsmith Stretch(MIT)를 씁니다.
+
+드럼 채보 AI는 BabySlakh(CC BY 4.0) 자료로 직접 학습했습니다. 새 버전을 올릴 때는 `python3 tools/release.py 버전`을 먼저 실행합니다.
