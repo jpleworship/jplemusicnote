@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>제이플음악노트</title>
-<meta name="description" content="파트별로 나눈 곡을 켜고 끄며 연습하는 앱">
+<meta name="description" content="곡을 파트별로 나누고 악보로 만들어 연습하는 앱">
 <meta name="theme-color" content="#141218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,9 +19,10 @@
 <header><button id="home" class="ico" aria-label="곡 목록으로" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><img src="logo.png" alt="J'PLE"><strong id="ttl">제이플음악노트</strong><button id="inst" hidden>홈 화면에 추가</button></header>
 
 <main id="lib">
-  <h1>파트별로 듣고<br>내 파트만 빼고 연습해요</h1>
-  <div class="acts"><label class="btn pri" tabindex="0">나눈 곡 넣기<input id="file" type="file" multiple accept=".zip,.mp3,.wav,.m4a,.flac,.ogg,audio/*,application/zip"></label><button id="demo">예시 곡 들어 보기</button></div>
-  <p class="note">파트별로 나눈 ZIP이나 음원 여러 개를 넣어 주세요. 곡은 이 기기에만 저장돼요.</p>
+  <h1>곡을 넣으면<br>파트를 나누고 악보로 만들어요</h1>
+  <div class="acts"><label class="btn pri big" tabindex="0">원곡 넣고 나누기<input id="song" type="file" accept=".mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,audio/*,video/mp4"></label><label class="btn" tabindex="0">이미 나눈 파일 넣기<input id="file" type="file" multiple accept=".zip,.mp3,.wav,.m4a,.flac,.ogg,audio/*,application/zip"></label><button id="demo">예시 곡</button></div>
+  <p class="note">곡은 밖으로 나가지 않고 이 기기에서 나눠요. 그래서 컴퓨터의 크롬이나 엣지에서 하는 게 가장 빨라요.</p>
+  <section id="job" hidden aria-live="polite"><div class="jt"><b></b><button id="stop">그만하기</button></div><div class="pb"><i></i></div><p></p></section>
   <div id="msg" role="status"></div>
   <div id="songs"></div>
   <footer>경기북부 지역을 섬기며 예배를 세우는 제이플워십 · 제작 주찬양<br><span id="ver"></span></footer>
@@ -29,12 +30,17 @@
 
 <main id="play" hidden>
   <div class="bar"><button id="pp" class="pri">재생</button><button id="bk" aria-label="10초 뒤로">−10초</button><button id="fw" aria-label="10초 앞으로">+10초</button><span id="time">0:00 / 0:00</span><button id="la" aria-pressed="false">반복 시작</button><button id="lb" aria-pressed="false">반복 끝</button></div>
-  <div id="pre" class="pre"></div>
-  <div id="rows"></div>
+  <div class="tabs" role="tablist"><button id="t1" role="tab">듣기</button><button id="t2" role="tab">악보</button><span></span><button id="zip">나눈 파일 저장</button></div>
+  <div id="mixv"><div id="pre" class="pre"></div><div id="rows"></div></div>
+  <div id="score" hidden><div class="mk"><h2>이 곡을 악보로 만들까요?</h2><p>코드, 보컬 멜로디, 기타 TAB, 피아노, 베이스를 받아 적어요. 초안이라 틀린 곳은 눌러서 고칠 수 있어요.</p><button id="mk" class="pri">악보 만들기</button></div><div class="sv" hidden><div class="stools"></div><div class="paper"><div class="shead"><b></b><span></span></div><div class="sheet"></div><small>제이플음악노트로 받아 적은 초안이에요.</small></div><p class="note">코드나 음표를 누르면 고치고, 빈 곳을 누르면 그 마디부터 들어요.</p></div></div>
 </main>
 
-<dialog id="dlg"><h2></h2><p></p><div class="acts"></div></dialog>
+<dialog id="dlg"><h2></h2><p></p><input type="text" autocapitalize="off" autocomplete="off" hidden><div class="acts"></div></dialog>
 <script src="lib/fflate.js"></script>
+<script src="lib/vexflow.js"></script>
+<script src="js/dsp.js"></script>
+<script src="js/music.js"></script>
+<script src="js/score.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
