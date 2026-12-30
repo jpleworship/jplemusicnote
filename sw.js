@@ -1,5 +1,5 @@
 /* 제이플음악노트 오프라인 — 앱 파일만 저장, 곡은 다루지 않음 */
-const V='jplemusicnote-0.2.4',F=['./','app.css','app.js','js/dsp.js','js/music.js','js/score.js','js/worker.js','lib/vexflow.js','lib/lame.js','lib/ort.webgpu.min.js','lib/ort-wasm-simd-threaded.asyncify.mjs','lib/fflate.js','fonts/PretendardVariable.woff2','logo.png','icon.png','icon512.png','manifest.webmanifest','demo.zip'];
+const V='jplemusicnote-0.2.5',F=['./','app.css','app.js','js/dsp.js','js/music.js','js/score.js','js/worker.js','lib/vexflow.js','lib/lame.js','lib/ort.webgpu.min.js','lib/ort-wasm-simd-threaded.asyncify.mjs','lib/fflate.js','fonts/PretendardVariable.woff2','logo.png','icon.png','icon512.png','manifest.webmanifest','demo.zip'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('jplemusicnote-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||!u.href.startsWith(self.registration.scope))return;
