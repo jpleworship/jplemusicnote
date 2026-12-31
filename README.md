@@ -10,3 +10,5 @@
 느리게 재생은 Signalsmith Stretch(MIT)를 씁니다.
 
 드럼 채보 AI는 BabySlakh(CC BY 4.0) 자료로 직접 학습했습니다. 새 버전을 올릴 때는 `python3 tools/release.py 버전`을 먼저 실행합니다.
+
+샘플 곡 '거룩 거룩 거룩'은 J. B. Dykes(1861)의 저작권 만료 곡을 직접 편곡하고 GeneralUser GS 음원으로 연주한 것입니다.

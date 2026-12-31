@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>제이플음악노트</title>
-<meta name="description" content="곡을 파트별로 나누고 악보로 만들어 연습하는 앱">
+<meta name="description" content="음원 분리와 자동 채보">
 <meta name="theme-color" content="#141218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -23,20 +23,20 @@
     <div class="ctl">
       <div class="g tr"><button id="bk" class="ib" aria-label="10초 뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 9.200A8 8 0 1 1 4 13"/><path d="M4.5 4.500v5h5"/><text x="12.2" y="16.3">10</text></svg></button><button id="pp" class="pri" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8 4.800v14.400a.8.8 0 0 0 1.2.7l11.6-7.200a.8.8 0 0 0 0-1.400L9.2 4.100A.8.8 0 0 0 8 4.800z"/><path class="s" d="M7 4.500h3.500v15H7zM13.5 4.500H17v15h-3.500z"/></svg></button><button id="fw" class="ib" aria-label="10초 앞으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.8 9.200A8 8 0 1 0 20 13"/><path d="M19.5 4.500v5h-5"/><text x="11.8" y="16.3">10</text></svg></button></div>
       <div class="g lp"><button id="la" class="ib" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5v14M20 12H9M13 7.5 8.5 12l4.5 4.5"/></svg><small></small></button><button id="rp" class="ib" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2.8 20.2 6 17 9.200M20 6H8a4 4 0 0 0-4 4v1M7 21.2 3.8 18 7 14.800M4 18h12a4 4 0 0 0 4-4v-1"/></svg></button><button id="lb" class="ib" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 5v14M4 12h11M11 7.500l4.5 4.5-4.5 4.5"/></svg><small></small></button></div>
-      <div class="g sp"><button id="sv" aria-haspopup="dialog" aria-label="재생 빠르기">100%</button><div id="spp" class="pop" role="dialog" aria-label="재생 빠르기" hidden><div class="ph"><b>재생 빠르기</b><button id="s1">원래대로</button></div><input id="sr" type="range" min="50" max="150" value="100" step="1" aria-label="재생 빠르기"><div class="ps"><i>50</i><i>100</i><i>150</i></div><div class="pn"><label><input id="sn" type="number" inputmode="numeric" min="50" max="150"> %</label><label id="sbl"><input id="sb" type="number" inputmode="numeric"> BPM</label></div></div></div>
-      <div class="g vo"><button id="mu" class="ib" aria-label="전체 소리 끄기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.5 9.500z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="of" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><input id="vol" type="range" min="0" max="100" value="100" aria-label="전체 음량"></div>
+      <div class="g sp"><button id="sv" aria-haspopup="dialog" aria-label="재생 속도">100%</button><div id="spp" class="pop" role="dialog" aria-label="재생 속도" hidden><div class="ph"><b>재생 속도</b><button id="s1">초기화</button></div><input id="sr" type="range" min="50" max="150" value="100" step="1" aria-label="재생 속도"><div class="ps"><i>50</i><i>100</i><i>150</i></div><div class="pn"><label><input id="sn" type="number" inputmode="numeric" min="50" max="150"> %</label><label id="sbl"><input id="sb" type="number" inputmode="numeric"> BPM</label></div></div></div>
+      <div class="g vo"><button id="mu" class="ib" aria-label="음소거" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.5 9.500z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="of" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><input id="vol" type="range" min="0" max="100" value="100" aria-label="마스터 볼륨"></div>
     </div>
   </div>
 <div class="xg"><button id="zip" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.500M5 14v5h14v-5"/></svg><span>트랙 내보내기</span></button><button id="sxp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M12.5 17v-5.5M9.5 14.5l3 3 3-3"/></svg><span>스코어 내보내기</span></button></div></header>
 
 <main id="lib">
-  <h1>곡을 넣으면<br>파트를 나누고 악보로 만들어요</h1>
-  <div class="acts"><label class="btn pri big" tabindex="0">원곡 넣고 나누기<input id="song" type="file" accept=".mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,audio/*,video/mp4"></label><label class="btn" tabindex="0">이미 나눈 파일 넣기<input id="file" type="file" multiple accept=".zip,.mp3,.wav,.m4a,.flac,.ogg,audio/*,application/zip"></label><button id="demo">예시 곡</button></div>
-  <p class="note">곡은 밖으로 나가지 않고 이 기기에서 나눠요. 그래서 컴퓨터의 크롬이나 엣지에서 하는 게 가장 빨라요.</p>
-  <section id="job" hidden aria-live="polite"><div class="jt"><b></b><button id="stop">그만하기</button></div><div class="pb"><i></i></div><p></p></section>
+  <h1>음원 분리부터<br>악보까지</h1>
+  <div class="acts"><label class="btn pri big" tabindex="0">음원 분리<input id="song" type="file" accept=".mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,audio/*,video/mp4"></label><label class="btn" tabindex="0">트랙 불러오기<input id="file" type="file" multiple accept=".zip,.mp3,.wav,.m4a,.flac,.ogg,audio/*,application/zip"></label><button id="demo">샘플 곡</button></div>
+  <p class="note">모든 작업은 기기 안에서 처리됩니다. PC Chrome·Edge 권장</p>
+  <section id="job" hidden aria-live="polite"><div class="jt"><b></b><button id="stop">취소</button></div><div class="pb"><i></i></div><p></p></section>
   <div id="msg" role="status"></div>
   <div id="songs"></div>
-  <footer>경기북부 지역을 섬기며 예배를 세우는 제이플워십 · 제작 주찬양<br><button id="ib" class="ln">인트로 바꾸기</button><button id="ver" class="ln"></button></footer>
+  <footer><div><button id="ib" class="ln">인트로 설정</button><button id="ver" class="ln"></button><button id="don" class="dn">♥ 후원하기</button></div><p>경기북부 지역을 섬기며 예배를 세우는 제이플워십 · 제작 주찬양</p></footer>
 </main>
 
 <main id="play" hidden>
@@ -44,7 +44,7 @@
   <div class="panes">
     <section id="mixv" aria-label="LISTEN"><div id="pre" class="pre"></div><div id="rows"></div></section>
     <div id="div" role="separator" tabindex="0" aria-orientation="vertical" aria-label="LISTEN과 SCORE 너비 조절"></div>
-    <section id="score" aria-label="SCORE"><div class="mk"><h2>이 곡을 악보로 만들까요?</h2><p>코드, 보컬 멜로디, 기타 TAB, 피아노, 베이스를 받아 적어요. 초안이라 틀린 곳은 눌러서 고칠 수 있어요.</p><button id="mk" class="pri">악보 만들기</button></div><div class="sv" hidden><div class="stools"></div><p class="cutn" hidden>마디를 누르면 그 마디부터 새 줄이 돼요. 줄의 첫 마디를 누르면 윗줄에 붙어요.</p><div class="paper"><div class="shead"><b contenteditable="true" spellcheck="false" aria-label="악보 제목"></b><span contenteditable="true" spellcheck="false" aria-label="작사, 작곡, 노래" data-ph="작사 · 작곡 · 노래 적기"></span><small></small><i role="button" tabindex="0" aria-label="곡의 빠르기 고치기"></i></div><div class="sheet"></div></div><div class="dmk mk" hidden><h2>드럼 악보도 만들까요?</h2><p>드럼 트랙을 듣고 킥, 스네어, 하이햇, 탐, 심벌을 받아 적어요. 다른 악보에서 고친 내용은 그대로 있어요.</p><button id="mkd" class="pri">드럼 악보 만들기</button></div><p class="note">코드나 음표를 누르면 고치고, 빈 곳을 누르면 그 마디부터 들어요. 제목과 작사·작곡도 눌러서 적을 수 있어요.</p></div></section>
+    <section id="score" aria-label="SCORE"><div class="mk"><h2>악보 생성</h2><p>멜로디, 피아노, 기타 TAB, 베이스 TAB, 드럼, 코드를 자동으로 채보합니다. 생성 후 편집할 수 있습니다.</p><button id="mk" class="pri">악보 생성</button></div><div class="sv" hidden><div class="stools"></div><p class="cutn" hidden>마디 선택: 줄바꿈 추가 · 줄의 첫 마디 선택: 줄바꿈 해제</p><div class="paper"><div class="shead"><b contenteditable="true" spellcheck="false" aria-label="악보 제목"></b><span contenteditable="true" spellcheck="false" aria-label="작사, 작곡, 노래" data-ph="작사 · 작곡 · 노래"></span><small></small><i role="button" tabindex="0" aria-label="템포 편집"></i></div><div class="sheet"></div></div><div class="gen mk" hidden><h2></h2><p></p><div class="acts"><select aria-label="트랙 선택"></select><button class="pri"></button></div></div><p class="note">코드·음표·제목 선택: 편집 · 마디 선택: 해당 위치로 이동</p></div></section>
   </div>
 </main>
 
