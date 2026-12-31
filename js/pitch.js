@@ -1,0 +1,3 @@
+/* 트랙 하나의 음 활성도 계산 (여러 개를 동시에 돌림) */
+importScripts('dsp.js','../lib/ort.webgpu.min.js');ort.env.wasm.wasmPaths=new URL('../lib/',location.href).href;ort.env.wasm.numThreads=1;ort.env.logLevel='error';let S;
+onmessage=async({data:d})=>{try{if(!S)S=await ort.InferenceSession.create(d.m,{executionProviders:['wasm']});const r=await JD.pitch(d.x,async b=>{const r=await S.run({[S.inputNames[0]]:new ort.Tensor('float32',b,[1,43844,1])});return{note:r['StatefulPartitionedCall:1'].data,onset:r['StatefulPartitionedCall:2'].data,con:r['StatefulPartitionedCall:0'].data}},(a,b)=>postMessage({k:'p',id:d.id,p:a/b}));postMessage({k:'ok',id:d.id,T:r.T,note:r.note,on:r.on,con:r.con},[r.note.buffer,r.on.buffer,r.con.buffer])}catch(e){postMessage({k:'err',m:String(e)})}};
