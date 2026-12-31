@@ -1,4 +1,5 @@
 nr-*.onnx (음표 정제 모델) - 제이플워십에서 직접 학습
 학습 자료: Slakh2100 / BabySlakh (Manilow et al., 2019, CC BY 4.0), GuitarSet (Xi et al., 2018, CC BY 4.0)
+nr-voice.onnx, nr-mel.onnx, chord.onnx 학습 자료: Choral Singing Dataset (Cuesta et al., 2018, CC BY 4.0), Cantoria Dataset (Cuesta & Gomez, 2022, CC BY 4.0), Children's Song Dataset (Choi et al., 2020, CC BY-NC-SA 4.0), Slakh2100 (CC BY 4.0)
 nmpq.onnx: Spotify Basic Pitch (Apache-2.0), 중간 결과를 함께 내보내도록 수정
 학습용 연주 소리: MuseScore_General (MIT), TimGM6mb (GPL-2.0)로 다시 연주한 Slakh2100 MIDI
