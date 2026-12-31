@@ -28,9 +28,9 @@ async function separate(L,R,run,prog,check){const n=L.length;let m=0;for(let i=0
  for(const o of out)for(const x of o)for(let i=0;i<n;i++)x[i]=x[i]/wt[i]*sd+m/6;return Object.fromEntries(SRC.map((k,i)=>[k,out[i]]))}
 /* 채보 AI: 22050Hz 한 채널 → 88음 활성도 */
 const WN=43844,HOP=WN-7680,FPS=22050/256;
-async function pitch(x,run,prog){const nw=Math.max(1,Math.ceil((x.length+3840)/HOP)),K=142,T=nw*K,note=new Float32Array(T*88),on=new Float32Array(T*88),con=new Float32Array(T*264);
- for(let w=0;w<nw;w++){const b=new Float32Array(WN);for(let i=0;i<WN;i++){const p=w*HOP-3840+i;if(p>=0&&p<x.length)b[i]=x[p]}const r=await run(b);note.set(r.note.subarray(15*88,157*88),w*K*88);on.set(r.onset.subarray(15*88,157*88),w*K*88);if(r.con)con.set(r.con.subarray(15*264,157*264),w*K*264);if(prog)await prog(w+1,nw)}
- return{T,note,on,con,time:PT}}
+async function pitch(x,run,prog){const nw=Math.max(1,Math.ceil((x.length+3840)/HOP)),K=142,T=nw*K,note=new Float32Array(T*88),on=new Float32Array(T*88),con=new Float32Array(T*264),cq=new Uint8Array(T*309);
+ for(let w=0;w<nw;w++){const b=new Float32Array(WN);for(let i=0;i<WN;i++){const p=w*HOP-3840+i;if(p>=0&&p<x.length)b[i]=x[p]}const r=await run(b);note.set(r.note.subarray(15*88,157*88),w*K*88);on.set(r.onset.subarray(15*88,157*88),w*K*88);if(r.con)con.set(r.con.subarray(15*264,157*264),w*K*264);if(r.cq)for(let i=0;i<K*309;i++)cq[w*K*309+i]=Math.max(0,Math.min(255,Math.round(r.cq[15*309+i]*255)));if(prog)await prog(w+1,nw)}
+ return{T,note,on,con,cq,time:PT}}
 const PT=i=>(Math.floor(i/142)*HOP-3840+(15+i%142)*256)/22050;
 /* 드럼 채보 AI 입력: 48칸 멜 크기 (22050Hz, 220칸씩) */
 function mel48(){const f=h=>h<1000/(200/3)?h*200/3:1000*Math.exp((h-15)*Math.log(6.4)/27),m=x=>x<1000?x/(200/3):15+Math.log(x/1000)/(Math.log(6.4)/27),a=m(30),b=m(7600),P=Array.from({length:50},(_,i)=>f(a+(b-a)*i/49));return Array.from({length:48},(_,k)=>{const o=[];for(let q=0;q<=512;q++){const z=q*22050/1024,w=Math.max(0,Math.min((z-P[k])/(P[k+1]-P[k]),(P[k+2]-z)/(P[k+2]-P[k+1])));if(w>0)o.push([q,w])}return o})}

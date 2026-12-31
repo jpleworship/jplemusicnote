@@ -1,0 +1,3 @@
+nr-*.onnx (음표 정제 모델) - 제이플워십에서 직접 학습
+학습 자료: Slakh2100 / BabySlakh (Manilow et al., 2019, CC BY 4.0), GuitarSet (Xi et al., 2018, CC BY 4.0)
+nmpq.onnx: Spotify Basic Pitch (Apache-2.0), 중간 결과를 함께 내보내도록 수정
