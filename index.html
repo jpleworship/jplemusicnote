@@ -30,12 +30,11 @@
 <div class="xg"><button id="zip" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.500M5 14v5h14v-5"/></svg><span>트랙 내보내기</span></button><button id="sxp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M12.5 17v-5.5M9.5 14.5l3 3 3-3"/></svg><span>스코어 내보내기</span></button></div></header>
 
 <main id="lib">
-  <h1>음원 분리부터<br>악보까지</h1>
-  <div class="acts"><label class="btn pri big" tabindex="0">음원 분리<input id="song" type="file" accept=".mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,audio/*,video/mp4"></label><label class="btn" tabindex="0">트랙 불러오기<input id="file" type="file" multiple accept=".zip,.mp3,.wav,.m4a,.flac,.ogg,audio/*,application/zip"></label><button id="demo">샘플 곡</button></div>
-  <p class="note">모든 작업은 기기 안에서 처리됩니다. PC Chrome·Edge 권장</p>
+  <h1 class="iw hl"><img src="logo.png" alt="제이플음악노트"><img src="mn.webp" alt=""></h1>
+  <div class="acts"><label class="btn" tabindex="0">트랙 불러오기<input id="file" type="file" multiple accept=".zip,.mp3,.wav,.m4a,.flac,.ogg,audio/*,application/zip"></label><button id="demo">샘플 곡</button></div>
   <section id="job" hidden aria-live="polite"><div class="jt"><b></b><button id="stop">취소</button></div><div class="pb"><i></i></div><p></p></section>
   <div id="msg" role="status"></div>
-  <div id="songs"></div>
+  <div class="alb"><label class="new" tabindex="0"><span class="cv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span><b>음원 분리</b><small>MP3 · WAV · M4A</small><input id="song" type="file" accept=".mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,audio/*,video/mp4"></label></div>
   <footer><div><button id="ib" class="ln">인트로 설정</button><button id="ver" class="ln"></button><button id="don" class="dn">♥ 후원하기</button></div><p>경기북부 지역을 섬기며 예배를 세우는 제이플워십 · 제작 주찬양</p></footer>
 </main>
 
