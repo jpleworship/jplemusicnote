@@ -31,11 +31,12 @@
 
 <main id="lib">
   <h1 class="iw hl"><img src="logo.png" alt="제이플음악노트"><img src="mn.webp" alt=""></h1>
-  <div class="acts"><label class="btn" tabindex="0">트랙 불러오기<input id="file" type="file" multiple accept=".zip,.mp3,.wav,.m4a,.flac,.ogg,audio/*,application/zip"></label><button id="demo">샘플 곡</button></div>
-  <section id="job" hidden aria-live="polite"><div class="jt"><b></b><button id="stop">취소</button></div><div class="pb"><i></i></div><p></p></section>
+  <div class="acts"><button id="demo">샘플 곡</button></div>
+  <section id="job" hidden aria-live="polite"><div class="jt"><b></b><button id="stop">취소</button></div><div class="pb"><i></i></div><p></p><label class="low" hidden><input type="checkbox" id="low"> 저부하 모드 <small>느려지지만 다른 작업과 함께 사용하기 편합니다</small></label></section>
   <div id="msg" role="status"></div>
   <div class="alb"><label class="new" tabindex="0"><span class="cv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span><b>음원 분리</b><small>MP3 · WAV · M4A</small><input id="song" type="file" accept=".mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,audio/*,video/mp4"></label></div>
-  <footer><div><button id="ib" class="ln">인트로 설정</button><button id="ver" class="ln"></button><button id="don" class="dn">♥ 후원하기</button></div><p>경기북부 지역을 섬기며 예배를 세우는 제이플워십 · 제작 주찬양</p></footer>
+  <label class="btn trk" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6l2 2h8v10H4zM12 12v5M9.5 14.5 12 12l2.5 2.5"/></svg>분리된 트랙 불러오기<input id="file" type="file" multiple accept=".zip,.mp3,.wav,.m4a,.flac,.ogg,audio/*,application/zip"></label>
+  <footer><div><button id="ib" class="ln">인트로 설정</button><button id="ver" class="ln"></button><button id="don" class="dn">♥ 후원하기</button></div><p>경기북부 지역을 섬기며 예배를 세우는 차세대 문화사역팀 제이플워십<br>제작 주찬양</p></footer>
 </main>
 
 <main id="play" hidden>
@@ -47,11 +48,12 @@
   </div>
 </main>
 
-<dialog id="dlg"><h2></h2><p></p><input type="text" autocapitalize="off" autocomplete="off" hidden><div class="acts"></div></dialog>
+<dialog id="dlg"><h2></h2><p></p><input type="text" autocapitalize="off" autocomplete="off" hidden><textarea hidden spellcheck="false" aria-label="가사"></textarea><div class="acts"></div></dialog>
 <script src="lib/fflate.js"></script>
 <script src="lib/vexflow.js"></script>
 <script src="js/dsp.js"></script>
 <script src="js/music.js"></script>
+<script src="js/lyric.js"></script>
 <script src="js/score.js"></script>
 <script src="app.js"></script>
 </body>

@@ -1,0 +1,6 @@
+SenseVoice Small
+https://github.com/FunAudioLLM/SenseVoice
+License: FunASR Model Open Source License (https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE)
+ONNX: https://github.com/k2-fsa/sherpa-onnx (Apache-2.0)
+
+GuitarSet (Xi et al. 2018), CC BY 4.0, https://zenodo.org/records/3371780
