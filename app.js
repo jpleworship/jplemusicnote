@@ -1,5 +1,5 @@
 'use strict';
-const VER='1.0.1',$=i=>document.getElementById(i),fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const VER='1.0.2',$=i=>document.getElementById(i),fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 /* 파일 이름으로 파트 알아보기: [찾을 말, 이름, 색, 순서] */
 const KINDS=[[/소프라노/,'보컬 화음 소프라노','#ffd27a',1.1],[/알토/,'보컬 화음 알토(여)','#ff9ed0',1.2],[/테너/,'보컬 화음 테너(남)','#6fd3e8',1.3],[/남성.?저음/,'보컬 화음 남성 저음','#8fa8ff',1.4],[/남자|(^|[^e])male/i,'남자 보컬','#6fd3e8',2],[/여자|female/i,'여자 보컬','#ff9ed0',3],[/화음|코러스|back|harm|chorus/i,'화음 보컬','#ffc36b',1],[/메인|lead/i,'메인 보컬','#ff8f7a',0],[/other_inst|instrumental|MR/,'반주','#a9a3b3',9],[/보컬|vocal/i,'보컬','#ff8f7a',0],[/드럼|drum/i,'드럼','#f2788f',4],[/베이스|bass/i,'베이스','#6fb7ff',5],[/기타|guitar/i,'기타','#7fd6a4',6],[/피아노|piano|건반/i,'피아노','#b9acff',7],[/신스|그 ?외|other|synth/i,'신스·그 외','#a9a3b3',8]];
 const kind=n=>{const k=KINDS.find(k=>k[0].test(n));return k?{name:k[1],color:k[2],o:k[3]}:{name:n.replace(/\.[^.]+$/,'').slice(0,24),color:'#d3ccdf',o:10}};
