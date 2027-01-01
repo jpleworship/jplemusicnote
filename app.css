@@ -76,4 +76,4 @@ dialog textarea{width:100%;height:min(46vh,360px);margin:0 0 16px;padding:12px 1
 .trk{position:sticky;bottom:calc(16px + env(safe-area-inset-bottom));align-self:flex-end;margin-top:auto;gap:8px;background:#322d3c;box-shadow:0 6px 20px #0006;min-height:50px}.trk svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.trk input{position:absolute;opacity:0;width:1px;height:1px}#lib footer{margin-top:20px;padding-top:0}#lib .alb{margin-bottom:32px}
 .low{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:600;flex-wrap:wrap}.low small{font-weight:400;color:#c9c1d5}.low input{width:20px;height:20px;accent-color:#b9acff}
 
-.hx{width:100%;min-height:40px;margin-top:8px;padding:0 10px;font-size:14px}
+.hx{width:100%;min-height:40px;margin:8px 0;padding:0 10px;font-size:14px}
